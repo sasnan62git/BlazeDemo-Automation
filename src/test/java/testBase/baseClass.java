@@ -95,6 +95,13 @@ public class baseClass {
 			return generatedString;
 		}
 		
+		public String zip()
+		{
+			String generatedString=RandomStringUtils.randomNumeric(4);		
+			return generatedString;
+		}
+		
+		
 		public String randomAddress()
 		{
 			String number=RandomStringUtils.randomNumeric(2);

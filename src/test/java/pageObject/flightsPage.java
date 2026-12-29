@@ -45,6 +45,8 @@ public class flightsPage extends basePage {
                     new BigDecimal(price)));
         }
         return flights;
+        
+        
     }
 
     public flightsPage choose(Flight flight) {
