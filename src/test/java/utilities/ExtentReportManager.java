@@ -31,7 +31,7 @@ public class ExtentReportManager implements ITestListener {
 		
 		String timeStamp = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss").format(new Date());// time stamp
 		repName = "Test-Report-" + timeStamp + ".html";
-		sparkReporter = new ExtentSparkReporter(".\\reports\\" + repName);// specify location of the report
+		sparkReporter = new ExtentSparkReporter(projectPaths.REPORTS_PATH + repName);// specify location of the report
 
 		sparkReporter.config().setDocumentTitle("Blazedemo Automation Report"); // Title of report
 		sparkReporter.config().setReportName("Flight Booking Test Report"); // name of the report
@@ -83,7 +83,7 @@ public class ExtentReportManager implements ITestListener {
 		
 		extent.flush();
 		
-		String pathOfExtentReport = System.getProperty("user.dir")+"\\reports\\"+repName;
+		String pathOfExtentReport = System.getProperty(projectPaths.BASE_DIR)+projectPaths.REPORTS_PATH+repName;
 		File extentReport = new File(pathOfExtentReport);
 		
 		try {

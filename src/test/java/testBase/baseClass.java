@@ -23,14 +23,19 @@ import utilities.projectPaths;
 public class baseClass {
 	
 	
-
-
-	public class BaseClass {
-
-		public WebDriver driver;
+	public WebDriver getDriver() {
+	    return driver;
+	}
+	
+	public WebDriver driver;
 		public Logger logger;   //Log4J
 		public Properties p;
-
+		
+		
+		static {
+		    System.setProperty("log.path", projectPaths.LOGS_PATH);
+		}
+		
 		@BeforeClass
 		@Parameters({"os", "browser"})
 		public void setup(@Optional("Windows") String os, @Optional("chrome") String browser) throws IOException
@@ -54,7 +59,6 @@ public class baseClass {
 						return;
 			}
 
-			driver=new ChromeDriver();
 			driver.manage().deleteAllCookies();
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 			driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
@@ -119,4 +123,3 @@ public class baseClass {
 	}
 
 
-}
