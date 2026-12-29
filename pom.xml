@@ -50,6 +50,14 @@
             <scope>test</scope>
         </dependency>
         
+     <!-- Sends SLF4J messages to Log4j2 -->
+<dependency>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-slf4j2-impl</artifactId>
+    <version>${log4j.version}</version>
+    <scope>test</scope>
+</dependency>
+
         <dependency>
   <groupId>org.apache.commons</groupId>
   <artifactId>commons-lang3</artifactId>

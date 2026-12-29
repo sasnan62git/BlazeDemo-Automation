@@ -55,7 +55,7 @@ public class ExtentReportManager implements ITestListener {
     @Override
     public void onTestStart(ITestResult result) {
         test = extent.createTest(result.getMethod().getMethodName());
-        test.assignCategory(result.getMethod().getGroups());
+        //test.assignCategory(result.getMethod().getGroups());
         result.setAttribute("extentTest", test);
     }
 

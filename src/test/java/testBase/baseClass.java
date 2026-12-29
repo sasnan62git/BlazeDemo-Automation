@@ -17,8 +17,11 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+import org.testng.annotations.Listeners;
+import utilities.ExtentReportManager;
 
 import utilities.projectPaths;
+@Listeners(utilities.ExtentReportManager.class)
 
 public class baseClass {
 	

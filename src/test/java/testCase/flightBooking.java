@@ -44,7 +44,7 @@ public class flightBooking extends baseClass {
 		Assert.assertTrue(fp.getFlights().size() > 0, "No flights found for the selected route.");
 }
     
-    @Test(description = "Step 2: Analyze Flight Details", dependsOnMethods = "searchFlights")
+    @Test(description = "Step 2: Analyze Flight Details", dependsOnMethods = "Search_Flights")
     public void Choose_Cheapest_Flight() {
     	
         flightsPage fp = new flightsPage(driver);
@@ -68,7 +68,7 @@ public class flightBooking extends baseClass {
         Assert.assertTrue(heading.contains("Your flight from TLV to SFO has been reserved."), "Purchase page is not displayed: " + heading);
     }
 
-    @Test(description = "Step 3: Purchase the cheapest flight", dependsOnMethods = "chooseCheapestFlight")
+    @Test(description = "Step 3: Purchase the cheapest flight", dependsOnMethods = "Choose_Cheapest_Flight")
     public void Purchase_Cheapest_Flight() {
         String passengerName = name();
 
@@ -88,7 +88,7 @@ public class flightBooking extends baseClass {
         Assert.assertTrue(heading.contains("Thank you for your purchase today!"), "Confirmation page is not displayed: " + heading);
     }
 
-    @Test(description = "Step 4a: Booking ID and masked card", dependsOnMethods = "purchaseCheapestFlight")
+    @Test(description = "Step 4a: Booking ID and masked card", dependsOnMethods = "Purchase_Cheapest_Flight")
     public void verify_Booking_Details() {
     	
     	confirmationPage cp = new confirmationPage(driver);
@@ -102,7 +102,7 @@ public class flightBooking extends baseClass {
         Assert.assertTrue(card.matches("x{12}\\d{4}"), "Card number is not masked: " + card);
     }
 
-    @Test(description = "Step 4b: Amount matches the selected fare", dependsOnMethods = "purchaseCheapestFlight")
+    @Test(description = "Step 4b: Amount matches the selected fare", dependsOnMethods = "Purchase_Cheapest_Flight")
     public void verify_Amount_Matches_SelectedFare() {
     	
     confirmationPage cp = new confirmationPage(driver);
