@@ -16,9 +16,12 @@ public class projectPaths {
     // Reports
     public static final String REPORTS_PATH = Paths.get(BASE_DIR, "reports").toString();
     
-    // Reports
+    // Logs
     public static final String LOGS_PATH = Paths.get(BASE_DIR, "logs").toString();
 
+    // Models
+    public static final String MODELS_PATH = Paths.get(BASE_DIR, "models","Flights").toString();
+    
     // Screenshots
     public static final String SCREENSHOTS_PATH = Paths.get(BASE_DIR, "screenshots").toString();
 
