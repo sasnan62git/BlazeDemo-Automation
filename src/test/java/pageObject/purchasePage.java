@@ -26,7 +26,7 @@ public class purchasePage extends basePage {
     }
 
     public WebElement getHeading() {
-        return heading;
+        return wait.until(ExpectedConditions.visibilityOf(heading));
     }
 
     public void purchase(Passenger passenger) {

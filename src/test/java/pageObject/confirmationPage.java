@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.math.BigDecimal;
 
 public class confirmationPage extends basePage {
-	@FindBy (tagName = "h2") public WebElement heading;
+	@FindBy (tagName = "h1") public WebElement heading;
 	
 
     public confirmationPage(WebDriver driver) {
